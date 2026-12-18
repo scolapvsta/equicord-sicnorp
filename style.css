@@ -1,0 +1,70 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+.vc-sicnorp-pad {
+    display: grid;
+    grid-template-columns: repeat(2, 94px);
+    justify-content: center;
+    align-items: start;
+    row-gap: 10px;
+    direction: ltr;
+    color: var(--text-strong, #fff);
+}
+.vc-sicnorp-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.vc-sicnorp-key > span:last-child {
+    font: 600 12px/15px var(--font-primary, sans-serif);
+    pointer-events: none;
+    user-select: none;
+}
+.vc-sicnorp-decline {
+    --vc-sicnorp-color: #da303d;
+    grid-column: 1 / -1;
+}
+.vc-sicnorp-accept { --vc-sicnorp-color: #17874d; }
+.vc-sicnorp-reply { --vc-sicnorp-color: #8548e6; }
+.vc-sicnorp-pad .vc-sicnorp-key :is(button, [role="button"]) {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    color: white;
+    background: var(--vc-sicnorp-color);
+    transition: filter 120ms ease;
+}
+.vc-sicnorp-pad .vc-sicnorp-key :is(button, [role="button"]):hover { filter: brightness(1.13); }
+.vc-sicnorp-pad .vc-sicnorp-key :is(button, [role="button"]):active { filter: brightness(.9); }
+.vc-sicnorp-pad .vc-sicnorp-key :is(button, [role="button"]):focus-visible {
+    outline: 3px solid var(--focus-primary, #64bfff);
+    outline-offset: 3px;
+}
+.vc-sicnorp-pad .vc-sicnorp-key svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+    transform-origin: center;
+}
+.vc-sicnorp-key svg > path:first-of-type {
+    fill: currentColor;
+    d: path("M12 7.9 C6.1 7.9 1.1 10.1 1.1 13.3 C1.1 15.1 3.2 15.6 5.3 14.5 C7.2 13.5 8.8 11.9 8.1 10.6 Q7.8 10.1 8.35 10.1 Q12 9.85 15.65 10.1 Q16.2 10.1 15.9 10.6 C15.2 11.9 16.8 13.5 18.7 14.5 C20.8 15.6 22.9 15.1 22.9 13.3 C22.9 10.1 17.9 7.9 12 7.9 Z");
+}
+.vc-sicnorp-key svg > path ~ path { display: none; }
+.vc-sicnorp-decline svg { transform: none; }
+.vc-sicnorp-accept svg { transform: rotate(-120deg); }
+.vc-sicnorp-reply svg { transform: scaleX(-1) rotate(-120deg); }
+.vc-sicnorp-extra {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 8px;
+}
+
+.vc-sicnorp-pad:has(.vc-sicnorp-extra) { row-gap: 5px; }
+.vc-sicnorp-pad:has(.vc-sicnorp-extra) .vc-sicnorp-key { gap: 2px; }
