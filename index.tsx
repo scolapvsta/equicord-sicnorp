@@ -60,21 +60,21 @@ async function reply(event: React.MouseEvent, call: IncomingCall, actions: CallA
         await actions.stopRinging(id);
     } catch {
         handled.delete(call);
-        warn("Rifiuto non confermato. Nessun messaggio inviato.");
+        warn("Couldn't decline the call. No message sent.");
         return;
     }
 
     try {
         const channel = ChannelStore.getChannel(id);
         if (UserStore.getCurrentUser()?.id !== user || !channel?.isPrivate()) {
-            warn("Chat non disponibile. Nessun messaggio inviato.");
+            warn("Chat unavailable. No message sent.");
             return;
         }
         const result = await sendMessage(id, { content: "sicnorp" });
         if (result === false || result?.ok === false || result?.shouldClear === false)
-            warn("Invio di «sicnorp» non confermato. Controlla la chat.");
+            warn("Check the chat to see if sicnorp went through.");
     } catch {
-        warn("Invio di «sicnorp» non confermato. Controlla la chat.");
+        warn("Check the chat to see if sicnorp went through.");
     }
 }
 
@@ -93,16 +93,16 @@ const Controls = ErrorBoundary.wrap((props: PadProps) => {
 
     const Action = decline.type;
     const hint = channel.isGroupDM()
-        ? "Sicnorp · Rifiuta e invia «sicnorp» al gruppo"
-        : "Sicnorp · Rifiuta e invia «sicnorp» in chat";
+        ? "Sicnorp · Decline and send “sicnorp” to the group"
+        : "Sicnorp · Decline and send “sicnorp” in chat";
     return (
         <div className={className}>
             <div className={cl("pad")}>
                 <div className={cl("key", "decline")}>
                     <Action {...decline.props} iconComponent={PhoneIcon} />
-                    <span aria-hidden="true">Declina</span>
+                    <span aria-hidden="true">Decline</span>
                 </div>
-                <div className={cl("key", "accept")}>{accept}<span aria-hidden="true">Accetta</span></div>
+                <div className={cl("key", "accept")}>{accept}<span aria-hidden="true">Accept</span></div>
                 <div className={cl("key", "reply")}>
                     <Action
                         iconComponent={PhoneIcon}
@@ -121,7 +121,7 @@ const Controls = ErrorBoundary.wrap((props: PadProps) => {
 
 export default definePlugin({
     name: "Sicnorp",
-    description: "Aggiunge Sicnorp alle chiamate private in arrivo. Rifiuta e invia «sicnorp» nella chat della chiamata.",
+    description: "Adds a purple Sicnorp button to incoming calls. Click it to decline and send “sicnorp” in chat.",
     authors: [],
     enabledByDefault: true,
     patches: [{
